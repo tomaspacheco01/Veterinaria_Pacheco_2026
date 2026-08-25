@@ -1,7 +1,9 @@
 package com.vetSystem.Controller;
 
 import com.vetSystem.Entity.Duenio;
+import com.vetSystem.Entity.Mascota;
 import com.vetSystem.Service.DuenioService;
+import com.vetSystem.Service.MascotaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,9 +14,13 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/duenio")
+
 public class DuenioController {
     @Autowired
     private DuenioService duenioService;
+    @Autowired
+    private MascotaService mascotaService;
+
     @PostMapping
     public Duenio registrarDuenio(@RequestBody Duenio duenio){
         return duenioService.registrarEntidad(duenio);
@@ -66,6 +72,15 @@ public class DuenioController {
         Duenio duenioActualizado= duenioService.modificarEntidad(duenio);
         return ResponseEntity.ok(duenioActualizado);
 
+    }
+    @GetMapping("/{id}/mascotas")
+    public ResponseEntity<List<Mascota>> listarMascotaPorDuenio(@PathVariable Long id){
+        List<Mascota> mascotas=mascotaService.listarMascotasByDuenio(id);
+        if(mascotas.isEmpty()){
+            return ResponseEntity.notFound().build();
+        }else{
+            return  ResponseEntity.ok(mascotas);
+        }
     }
 
 }

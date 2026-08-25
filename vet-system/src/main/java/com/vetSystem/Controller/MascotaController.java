@@ -1,6 +1,7 @@
 package com.vetSystem.Controller;
 
 import com.vetSystem.Entity.Mascota;
+import com.vetSystem.Repository.MascotaRepository;
 import com.vetSystem.Service.MascotaService;
 import org.apache.coyote.Response;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -57,6 +58,5 @@ public class MascotaController {
        Mascota mascotaActualizada= mascotaService.modificarEntidad(mascota);
        return ResponseEntity.ok(mascotaActualizada);
    }
-
 
 }
