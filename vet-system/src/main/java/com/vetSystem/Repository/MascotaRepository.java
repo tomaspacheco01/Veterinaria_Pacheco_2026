@@ -12,4 +12,5 @@ public interface MascotaRepository extends JpaRepository<Mascota,Long> {
     List<Mascota> findByDuenioId(Long DuenioId);
     long countByEspecie(String especie);// probar con y sin mayusc
     Optional<Mascota> findByNombreIgnoreCase(String nombre);
+    boolean existsByNombreAndDuenioId(String nombre, Long DuenioId);
 }
