@@ -2,7 +2,9 @@ package com.vetSystem.Service;
 
 import com.vetSystem.Entity.Duenio;
 import com.vetSystem.Entity.Mascota;
+import com.vetSystem.Repository.DuenioRepository;
 import com.vetSystem.Repository.MascotaRepository;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -16,6 +18,8 @@ public class MascotaService implements InterfaceService<Mascota> {
     private MascotaRepository mascotaRepository;
     @Autowired
     private DuenioService duenioService;
+    @Autowired
+    private DuenioRepository duenioRepository;
     //crear
 
 
@@ -51,6 +55,13 @@ public class MascotaService implements InterfaceService<Mascota> {
     @Override
     public Optional<Mascota> buscarPorString(String nombre) {
         return mascotaRepository.findByNombreIgnoreCase(nombre);
+    }
+
+    public List<Mascota> listarMascotasByDuenio(Long duenioId){
+        if(!duenioRepository.existsById(duenioId)){
+            throw new EntityNotFoundException("Duenio no encontrado con id:"+ duenioId);
+        }
+        return mascotaRepository.findByDuenioId(duenioId);
     }
 
 }
